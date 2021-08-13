@@ -8,5 +8,7 @@ Welcome to the iEBE-MUSIC wiki!
 `./submit_all_jobs.sh folder_name/ requeue`
 ## Collect results
 `./collect_events.sh file_name/ ../results/`
-## Analyze result
-`./average_event_spvn_h5_minimumbias.py ../results/file_name/file_name.h5 ../spvn`
+## Analyze result and run in background
+`./average_event_spvn_h5_minimumbias.py ../results/file_name/file_name.h5 ../spvn > log 2>&1 &`
+## Zipping files
+-
