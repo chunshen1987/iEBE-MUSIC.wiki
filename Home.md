@@ -8,3 +8,4 @@ Welcome to the iEBE-MUSIC wiki!
 `./submit_all_jobs.sh folder_name/ requeue`
 ## Collect results
 `./collect_events.sh file_name/ ../results/`
+##
