@@ -9,4 +9,4 @@ Welcome to the iEBE-MUSIC wiki!
 ## Collect results
 `./collect_events.sh file_name/ ../results/`
 ## Analyze result
-./average_event_spvn_h5_minimumbias.py ../results/file_name/file_name.h5 ../spvn
+`./average_event_spvn_h5_minimumbias.py ../results/file_name/file_name.h5 ../spvn`
