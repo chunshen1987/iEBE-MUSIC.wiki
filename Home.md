@@ -136,3 +136,50 @@ The option `> log 2>&1 &` redirect all the screen outputs (stdout and stderr) to
 4. Transfering the final results to local computers
      
     `scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./`
+
+## Run simulations with the singularity container
+
+On the Wayne State Grid, one can perform simulations with the pre-build singularity container. Such setup is preferred to use a fixed version of the iEBE-MUSIC package. One can follow the following steps to perform calculations,
+
+1. Download the singularity image to a local directory
+
+    `singularity pull [imageName.sif] docker://chunshen1987/iebe-music:dev`
+
+2. Download the iEBE-MUSIC code package from the github repository,
+
+    `git clone -b dev https://github.com/chunshen1987/iEBE-MUSIC`
+
+3. Now you can create the workDirectory from the `iEBE-MUSIC` folder,
+
+    `./generate_singularity_jobs.py -w workDirectory -c wsugrid -n 10 -n_hydro 4 -n_th 4 -par parameterFile.py -singularity path_to_singularity_image`
+
+The full help message of the script `./generate_singularity_jobs.py` can be view by `./generate_singularity_jobs.py -h`,
+
+```
+Usage: generate_singularity_jobs.py [-h] [-w] [-c] [-n] [-n_hydro] [-n_th] [-par] [-singularity] [-exe] [-b] [-seed]
+
+⚛ Welcome to iEBE-MUSIC package
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -w , --working_folder_name 
+                        working folder path (default: playground)
+  -c , --cluster_name   name of the cluster (default: local)
+  -n , --n_jobs         number of jobs (default: 1)
+  -n_hydro , --n_hydro_per_job 
+                        number of hydro events per job to run (default: 1)
+  -n_th , --n_threads   number of threads used for each job (default: 1)
+  -par , --par_dict     user-defined parameter dictionary file (default: parameters_dict_user.py)
+  -singularity , --singularity 
+                        path of the singularity image (default: iebe-music_latest.sif)
+  -exe , --executeScript 
+                        job running script (default: Cluster_supports/OSG/run_singularity.sh)
+  -b , --bayes_file     parameters from bayesian analysis (default: )
+  -seed , --random_seed 
+                        Random Seed (-1: according to system time) (default: -1)
+```
+
+4. Submit the simulation jobs to the cluster,
+
+    `./submit_all_jobs.sh workDirectory [queueName]`
+
