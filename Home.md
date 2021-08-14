@@ -96,7 +96,7 @@ export LC_CTYPE=en_US.UTF8
 
 # Docker/Singularity Container Support
 
-The iEBE-MUSIC has its official docker image on docker hub [iebe-music](https://hub.docker.com/r/chunshen1987/iebe-music).
+The iEBE-MUSIC has its official docker image on the DockerHub [iebe-music](https://hub.docker.com/r/chunshen1987/iebe-music).
 
 
 # Running jobs on the Wayne State Grid system
