@@ -54,7 +54,7 @@ optional arguments:
   --continueFlag
 ```
 
-## Parameters:
+## Model Parameters:
 Users can pass model parameters through a python script `parameters_dict_user.py`. The example user parameter files can be found under the `config` folder. The parameter file contains multiple dictionaries, which are related to each code module inside the iEBE-MUSIC framework. This script will update the master parameters dictionaries in `config/parameters_dict_master.py`. One can read `config/parameters_dict_master.py` for all the available parameters options for each module. If a user wants to modify any parameters, he can add them in the `parameters_dict_user.py`.
 
 #### initial_dict
