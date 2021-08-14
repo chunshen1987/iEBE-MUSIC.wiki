@@ -101,20 +101,38 @@ The iEBE-MUSIC has its official docker image on docker hub [iebe-music](https://
 
 # Cheat sheet for running simulations on the Wayne State Grid
 
-## Generating Simulation Jobs
-    1. Initialize an interactive node (with 4 CPU cores)
-        `srun -q debug -N 1 -n 4 --mem=16G -t 24:0:0 --pty bash`
-    2. Generate work directory
-        `./generate_jobs.py -w folder_name -c wsugrid -n 64 -n_hydro 16 -n_urqmd 4 --n_threads 4 -par parameters_dict_user_IPGlasma.py --nocopy`
-    3. Submit the simulation jobs to the cluster scheduler
-        `./submit_all_jobs.sh folder_name/ requeue`
-    After all the simulation jobs finish, we can do the following steps to collect the results into a single hdf5 database file,
-    1. Collect results
-        `./collect_events.sh workDirectory resultFolder`
-    2. Analyze the simulation results
-        `./average_event_spvn_h5_minimumbias.py resultFolder/simulationRun/simulationRun.h5 observableFolder > log 2>&1 &`
-       The option `> log 2>&1 &` redirect all the screen outputs (stdout and stderr) to a `log` file.
-    3. Zipping the observable results for data transfer
-        `tar -zcf RESULTS.tar.gz observableFolder/simulationRun`
-    4. Transfering the final results to local computers
-        `scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./`
+## Generate and run simulation jobs
+
+1. Initialize an interactive node (with 4 CPU cores)
+
+    `srun -q debug -N 1 -n 4 --mem=16G -t 24:0:0 --pty bash`
+
+2. Generate work directory
+
+    `./generate_jobs.py -w folder_name -c wsugrid -n 64 -n_hydro 16 -n_urqmd 4 --n_threads 4 -par parameters_dict_user_IPGlasma.py --nocopy`
+
+3. Submit the simulation jobs to the cluster scheduler
+
+    `./submit_all_jobs.sh folder_name/ requeue`
+
+## Collect and analyze the simulations results
+
+After all the simulation jobs finish, we can do the following steps to collect the results into a single hdf5 database file,
+
+1. Collect results
+
+    `./collect_events.sh workDirectory resultFolder`
+
+2. Analyze the simulation results
+    
+    `./average_event_spvn_h5_minimumbias.py resultFolder/simulationRun/simulationRun.h5 observableFolder > log 2>&1 &`
+
+The option `> log 2>&1 &` redirect all the screen outputs (stdout and stderr) to a `log` file.
+
+3. Zipping the observable results for data transfer
+    
+    `tar -zcf RESULTS.tar.gz observableFolder/simulationRun`
+
+4. Transfering the final results to local computers
+     
+    `scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./`
