@@ -127,7 +127,7 @@ After all the simulation jobs finish, we can do the following steps to collect t
     
     `./average_event_spvn_h5_minimumbias.py resultFolder/simulationRun/simulationRun.h5 observableFolder > log 2>&1 &`
 
-The option `> log 2>&1 &` redirect all the screen outputs (stdout and stderr) to a `log` file.
+The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) to a `log` file.
 
 3. Zipping the observable results for data transfer
     
@@ -139,13 +139,13 @@ The option `> log 2>&1 &` redirect all the screen outputs (stdout and stderr) to
 
 ## Run simulations with the singularity container
 
-On the Wayne State Grid, one can perform simulations with the pre-build singularity container. Such setup is preferred to use a fixed version of the iEBE-MUSIC package. One can follow the following steps to perform calculations,
+On the Wayne State Grid, one can perform simulations with the pre-build singularity container. Such a setup is preferred to use a fixed version of the iEBE-MUSIC package. One can follow the following steps to perform calculations,
 
 1. Download the singularity image to a local directory
 
     `singularity pull [imageName.sif] docker://chunshen1987/iebe-music:dev`
 
-2. Download the iEBE-MUSIC code package from the github repository,
+2. Download the iEBE-MUSIC code package from the Github repository,
 
     `git clone -b dev https://github.com/chunshen1987/iEBE-MUSIC`
 
@@ -153,7 +153,7 @@ On the Wayne State Grid, one can perform simulations with the pre-build singular
 
     `./generate_singularity_jobs.py -w workDirectory -c wsugrid -n 10 -n_hydro 4 -n_th 4 -par parameterFile.py -singularity path_to_singularity_image`
 
-The full help message of the script `./generate_singularity_jobs.py` can be view by `./generate_singularity_jobs.py -h`,
+The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
 ```
 Usage: generate_singularity_jobs.py [-h] [-w] [-c] [-n] [-n_hydro] [-n_th] [-par] [-singularity] [-exe] [-b] [-seed]
