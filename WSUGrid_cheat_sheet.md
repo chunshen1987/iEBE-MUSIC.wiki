@@ -1,3 +1,5 @@
+Here is a cheat sheet for running simulations on the Wayne State Grid
+
 # Generate and run simulation jobs
 
 1. Initialize an interactive node (with 4 CPU cores)
