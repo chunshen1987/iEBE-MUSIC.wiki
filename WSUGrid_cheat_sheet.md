@@ -14,28 +14,6 @@ Here is a cheat sheet for running simulations on the Wayne State Grid
 
     `./submit_all_jobs.sh folder_name/ requeue`
 
-# Collect and analyze the simulations results
-
-After all the simulation jobs finish, we can do the following steps to collect the results into a single hdf5 database file,
-
-1. Collect results
-
-    `./collect_events.sh workDirectory resultFolder`
-
-2. Analyze the simulation results
-    
-    `./average_event_spvn_h5_minimumbias.py resultFolder/simulationRun/simulationRun.h5 observableFolder > log 2>&1 &`
-
-The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) to a `log` file.
-
-3. Zipping the observable results for data transfer
-    
-    `tar -zcf RESULTS.tar.gz observableFolder/simulationRun`
-
-4. Transfering the final results to local computers
-     
-    `scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./`
-
 # Run simulations with the singularity container
 
 On the Wayne State Grid, one can perform simulations with the pre-build singularity container. Such a setup is preferred to use a fixed version of the iEBE-MUSIC package. One can follow the following steps to perform calculations,
@@ -81,3 +59,25 @@ optional arguments:
 4. Submit the simulation jobs to the cluster,
 
     `./submit_all_jobs.sh workDirectory [queueName]`
+
+# Collect and analyze the simulations results
+
+After all the simulation jobs finish, we can do the following steps to collect the results into a single hdf5 database file,
+
+1. Collect results
+
+    `./collect_events.sh workDirectory resultFolder`
+
+2. Analyze the simulation results
+    
+    `./average_event_spvn_h5_minimumbias.py resultFolder/simulationRun/simulationRun.h5 observableFolder > log 2>&1 &`
+
+The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) to a `log` file.
+
+3. Zipping the observable results for data transfer
+    
+    `tar -zcf RESULTS.tar.gz observableFolder/simulationRun`
+
+4. Transfering the final results to local computers
+     
+    `scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./`
