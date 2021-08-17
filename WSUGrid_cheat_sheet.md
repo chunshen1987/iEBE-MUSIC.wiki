@@ -17,10 +17,10 @@ Here is a cheat sheet for running simulations on the Wayne State Grid
 3. Submit the simulation jobs to the cluster scheduler
 
 ```
-    ./submit_all_jobs.sh folder_name/ [queue name]
+    ./submit_all_jobs.sh folder_name/ [queueName]
 ```
 
-The queue name has options: `primary`(default), `secondary`, `requeue`, and `debug`.
+The queueName has options: `primary`(default), `secondary`, `requeue`, and `debug`.
 
 # Run simulations with the singularity container
 
