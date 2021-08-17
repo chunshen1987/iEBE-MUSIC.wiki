@@ -4,15 +4,23 @@ Here is a cheat sheet for running simulations on the Wayne State Grid
 
 1. Initialize an interactive node (with 4 CPU cores)
 
-    `srun -q debug -N 1 -n 4 --mem=16G -t 24:0:0 --pty bash`
+```
+    srun -q debug -N 1 -n 4 --mem=16G -t 24:0:0 --pty bash
+```
 
 2. Generate work directory
 
-    `./generate_jobs.py -w folder_name -c wsugrid -n 64 -n_hydro 16 -n_urqmd 4 --n_threads 4 -par parameters_dict_user_IPGlasma.py --nocopy`
+```
+    ./generate_jobs.py -w folder_name -c wsugrid -n 64 -n_hydro 16 -n_urqmd 4 --n_threads 4 -par parameters_dict_user_IPGlasma.py --nocopy
+```
 
 3. Submit the simulation jobs to the cluster scheduler
 
-    `./submit_all_jobs.sh folder_name/ requeue`
+```
+    ./submit_all_jobs.sh folder_name/ [queue name]
+```
+
+The queue name has options: `primary`(default), `secondary`, `requeue`, and `debug`.
 
 # Run simulations with the singularity container
 
@@ -20,15 +28,23 @@ On the Wayne State Grid, one can perform simulations with the pre-build singular
 
 1. Download the singularity image to a local directory
 
-    `singularity pull [imageName.sif] docker://chunshen1987/iebe-music:dev`
+```
+    singularity pull [imageName.sif] docker://chunshen1987/iebe-music:dev
+```
 
 2. Download the iEBE-MUSIC code package from the Github repository,
 
-    `git clone -b dev https://github.com/chunshen1987/iEBE-MUSIC`
+```
+    git clone -b dev https://github.com/chunshen1987/iEBE-MUSIC
+    cd iEBE-MUSIC/codes
+    ./get_code_packages_dev.sh
+```
 
 3. Now you can create the workDirectory from the `iEBE-MUSIC` folder,
 
-    `./generate_singularity_jobs.py -w workDirectory -c wsugrid -n 10 -n_hydro 4 -n_th 4 -par parameterFile.py -singularity path_to_singularity_image`
+```
+    ./generate_singularity_jobs.py -w workDirectory -c wsugrid -n 10 -n_hydro 4 -n_th 4 -par parameterFile.py -singularity path_to_singularity_image
+```
 
 The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
@@ -58,7 +74,9 @@ optional arguments:
 
 4. Submit the simulation jobs to the cluster,
 
-    `./submit_all_jobs.sh workDirectory [queueName]`
+```
+    ./submit_all_jobs.sh workDirectory [queueName]
+```
 
 # Collect and analyze the simulations results
 
@@ -66,22 +84,33 @@ After all the simulation jobs finish, we can do the following steps to collect t
 
 1. Collect results
 
-    `./collect_events.sh workDirectory resultFolder`
+```
+    ./collect_events.sh workDirectory resultFolder
+```
 
-If one runs simulations with the singularity container, then please use the following command to collect the results, 
+    If one runs simulations with the singularity container, then please use the following command to collect the results, 
 
-    `./collect_events_singularity.sh workDirectory resultFolder`
+```
+    ./collect_events_singularity.sh workDirectory resultFolder
+```
 
 2. Analyze the simulation results
-    
-    `./average_event_spvn_h5_minimumbias.py resultFolder/simulationRun/simulationRun.h5 observableFolder > log 2>&1 &`
+
+```
+    cp codes/hadronic_afterburner_toolkit_code/ebe_scripts/average_event_spvn_h5_minimumbias.py .
+    ./average_event_spvn_h5_minimumbias.py resultFolder/simulationRun/simulationRun.h5 observableFolder > log 2>&1 &
+```
 
 The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) to a `log` file.
 
 3. Zipping the observable results for data transfer
-    
-    `tar -zcf RESULTS.tar.gz observableFolder/simulationRun`
+
+```
+    tar -zcf RESULTS.tar.gz observableFolder/simulationRun
+```
 
 4. Transfering the final results to local computers
-     
-    `scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./`
+
+```
+    scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./
+```
