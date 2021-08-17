@@ -66,7 +66,7 @@ After all the simulation jobs finish, we can do the following steps to collect t
 
 1. Collect results
 
-    `./collect_events.sh workDirectory resultFolder`
+    `./collect_events.sh workDirectory resultFolder` or `./collect_events_singularity.sh workDirectory resultFolder`
 
 2. Analyze the simulation results
     
