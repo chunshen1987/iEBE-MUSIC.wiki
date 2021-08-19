@@ -119,5 +119,5 @@ The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) t
     man man -[command]
 ```
 ```
---help
+    --help
 ```
