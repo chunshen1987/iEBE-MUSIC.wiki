@@ -114,3 +114,4 @@ The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) t
 ```
     scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./
 ```
+5. Use man -[Command] or help (shorter version)
