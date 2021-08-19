@@ -109,7 +109,7 @@ The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) t
     tar -zcf RESULTS.tar.gz observableFolder/simulationRun
 ```
 
-4. Transfering the final results to local computers
+4. Transfering the final results to local computers (Warning! Run this command on your local machine)
 
 ```
     scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./
