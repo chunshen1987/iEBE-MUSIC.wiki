@@ -114,3 +114,9 @@ The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) t
 ```
     scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./
 ```
+
+5. After downloading the results from the Cluster, one can run the following script to generate result files for pT-integrated observables as functions of centrality,
+
+```
+    ./extract_integrated_observables.sh ResultFolder
+```
