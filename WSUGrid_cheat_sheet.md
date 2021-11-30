@@ -102,7 +102,7 @@ After all the simulation jobs finish, we can do the following steps to collect t
     ./average_event_spvn_h5_minimumbias.py [resultFolder/simulationRun/simulationRun.h5] observableFolder > log 2>&1 &
 ```
 
-The path in the [] needs to be replaced by the actual database file. The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) to a `log` file.
+The path in the [...] needs to be replaced by the actual database file. The option `> log 2>&1 &` redirects all the screen outputs (stdout and stderr) to a `log` file.
 
 3. Zipping the observable results for data transfer
 
