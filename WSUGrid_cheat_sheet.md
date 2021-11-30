@@ -98,6 +98,7 @@ After all the simulation jobs finish, we can do the following steps to collect t
 
 ```
     cp codes/hadronic_afterburner_toolkit_code/ebe_scripts/average_event_spvn_h5_minimumbias.py .
+    mkdir -p observableFolder
     ./average_event_spvn_h5_minimumbias.py [resultFolder/simulationRun/simulationRun.h5] observableFolder > log 2>&1 &
 ```
 
@@ -106,8 +107,10 @@ The path in the [] needs to be replaced by the actual database file. The option 
 3. Zipping the observable results for data transfer
 
 ```
-    tar -zcf RESULTS.tar.gz observableFolder/simulationRun
+    tar -zcf RESULTS.tar.gz observableFolder/[simulationRun]
 ```
+
+where [simulationRun] needs to be replaced by the actual simulation folder name.
 
 4. Transfering the final results to local computers (Warning! Run this command on your local machine)
 
