@@ -112,7 +112,7 @@ The path in the [...] needs to be replaced by the actual database file. The opti
 
 where [simulationRun] needs to be replaced by the actual simulation folder name.
 
-4. Transfering the final results to local computers (Warning! Run this command on your local machine)
+4. Transferring the final results to local computers (Warning! Run this command on your local machine)
 
 ```
     scp -pr username@grid.wayne.edu:[path_to_RESULTS.tar.gz] ./
