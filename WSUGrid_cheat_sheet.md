@@ -112,8 +112,10 @@ The path in the [] needs to be replaced by the actual database file. The option 
 4. Transfering the final results to local computers (Warning! Run this command on your local machine)
 
 ```
-    scp -pr username@grid.wayne.edu:path_to_RESULTS.tar.gz ./
+    scp -pr username@grid.wayne.edu:[path_to_RESULTS.tar.gz] ./
 ```
+
+where the [path_to_RESULTS.tar.gz] needs to be replaced by the absolute path to the RESULTS.tar.gz file.
 
 5. After downloading the results from the Cluster, one can run the following script to generate result files for pT-integrated observables as functions of centrality,
 
