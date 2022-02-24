@@ -63,4 +63,4 @@ After all the simulation events are finished and merged to a single hdf5 file, y
     scp -pr [UserName]@login04.osgconnect.net:/public/[UserName]/iEBEMUSICTestRun .
 ```
 
-The instruction for data analysis can be found at  
+The instruction for data analysis can be found at [here](https://github.com/chunshen1987/iEBE-MUSIC/wiki/WSUGrid_cheat_sheet#collect-and-analyze-the-simulations-results).
