@@ -1,0 +1,66 @@
+On the Open Science Grid (OSG), simulations are most efficiently performed through the Singularity container. Please follow the following instructions to set up simulations.
+
+Once you log on to the OSG, `ssh [UserName]@login04.osgconnect.net` (The login node could be different for different users)
+
+- Download the iEBE-MUSIC framework code under your home directory, `git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev`
+
+- Download Singularity image in your public folder (/public/[UserName]/singularity_repos/),
+```
+   mkdir -p /public/[UserName]/singularity_repos/
+   cd /public/[UserName]/singularity_repos/
+   singularity pull iebe-music[_tag].sif docker://chunshen1987/iebe-music:dev
+```
+Here you need to replace [UserName] with your username. It is a good practice to add a [_tag] to the singularity image file so that one can distinguish different versions of the image files over time.
+
+Note: Please make sure you have a folder `log` under your home directory (`mkdir -p ~/log`) to store the job output and error log files. Without this folder set properly, all the jobs on OSG will *FAIL*.
+
+To generate and run a batch of simulations, you need to start from your home directory,
+
+```
+    cd ~
+    mkdir iEBEMUSICTestRun
+    cp ../iEBE-MUSIC/config/parameters_dict_user_IPGlasma.py ./
+```
+
+You can call your run folder any name you think is appropriate. There are a few example parameter files in the `iEBE-MUSIC/config/` folder for different running modes. Then you can generate the job submission scripts using the script `generate_submission_script.py` under the `iEBE-MUSIC/Cluster_supports/OSG` folder,
+
+```
+    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 /public/[UserName]/singularity_repos/iebe-music[_tag].sif parameters_dict_user_IPGlasma.py [JobName]
+
+```
+Here you need to replace [UserName] with your username, add [_tag] if there is any, and give a [JobName]. 
+
+The syntax of generate_submission_script.py can be printed out on screen by calling this script without any additional argument,
+
+```
+    Usage: generate_submission_script.py Njobs Nevents_per_job SingularityImage ParameterFile jobId [bayesFile]
+```
+
+If you have a parameter file for Bayesian Analysis, you can pass it to the script as the last optional argument.
+
+After running this script, two files will be generated under your job folder, `run_singularity.sh` and `singularity.submit`. You can then submit the job to OSG by
+
+```
+    condor_submit singularity.submit
+```
+
+While the jobs are running, you can type `condor_q` to check the progress.
+
+After the jobs finish, you can use the following utility scripts to merge individual hdf5 files into one. It is recommended to perform this merge under the /public/[UserName] folder,
+
+```
+    cd /public/[UserName]
+    cp ~/iEBE-MUSIC/Cluster_supports/OSG/collect_results.sh .
+    cp ~/iEBE-MUSIC/Cluster_supports/OSG/combine_multiple_hdf5.py .
+    ./collect_results.sh ~/iEBEMUSICTestRun
+```
+
+Here `iEBEMUSICTestRun` represents your job running folder under your home directory. Because you only have 50 GB of disk space under your home directory, you can run the collecting script while the jobs are running. The script will collect the finished events. You can run the same command again later to continue to collect the events together.
+
+After all the simulation events are finished and merged to a single hdf5 file, you can transfer it from OSG to your local computer for final-stage data analysis. You can execute the following command on your *LOCAL* terminal,
+
+```
+    scp -pr [UserName]@login04.osgconnect.net:/public/[UserName]/iEBEMUSICTestRun .
+```
+
+The instruction for data analysis can be found at  
