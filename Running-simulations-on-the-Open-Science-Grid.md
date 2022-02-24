@@ -1,5 +1,7 @@
 On the Open Science Grid (OSG), simulations are most efficiently performed through the Singularity container. Please follow the following instructions to set up simulations.
 
+# Set up
+
 Once you log on to the OSG, `ssh [UserName]@login04.osgconnect.net` (The login node could be different for different users)
 
 - Download the iEBE-MUSIC framework code under your home directory, `git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev`
@@ -13,6 +15,9 @@ Once you log on to the OSG, `ssh [UserName]@login04.osgconnect.net` (The login n
 Here you need to replace [UserName] with your username. It is a good practice to add a [_tag] to the singularity image file so that one can distinguish different versions of the image files over time.
 
 Note: Please make sure you have a folder `log` under your home directory (`mkdir -p ~/log`) to store the job output and error log files. Without this folder set properly, all the jobs on OSG will *FAIL*.
+
+
+# Running Simulations
 
 To generate and run a batch of simulations, you need to start from your home directory,
 
@@ -37,6 +42,9 @@ The syntax of generate_submission_script.py can be printed out on screen by call
 ```
 
 If you have a parameter file for Bayesian Analysis, you can pass it to the script as the last optional argument.
+
+
+# Collecting Results
 
 After running this script, two files will be generated under your job folder, `run_singularity.sh` and `singularity.submit`. You can then submit the job to OSG by
 
