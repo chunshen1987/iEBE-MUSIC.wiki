@@ -38,13 +38,13 @@ Here you need to replace [UserName] with your username, add [_tag] if there is a
 The syntax of generate_submission_script.py can be printed out on screen by calling this script without any additional argument,
 
 ```
+    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py
+
     Usage: generate_submission_script.py Njobs Nevents_per_job SingularityImage ParameterFile jobId [bayesFile]
 ```
 
 If you have a parameter file for Bayesian Analysis, you can pass it to the script as the last optional argument.
 
-
-# Collecting Results
 
 After running this script, two files will be generated under your job folder, `run_singularity.sh` and `singularity.submit`. You can then submit the job to OSG by
 
@@ -53,6 +53,8 @@ After running this script, two files will be generated under your job folder, `r
 ```
 
 While the jobs are running, you can type `condor_q` to check the progress.
+
+# Collecting Results
 
 After the jobs finish, you can use the following utility scripts to merge individual hdf5 files into one. It is recommended to perform this merge under the /public/[UserName] folder,
 
