@@ -1,26 +1,40 @@
-Here is a cheat sheet for running simulations on the Wayne State Grid
+This page has instructions for running iEBE-MUSIC simulations on the Wayne State Grid.
 
-# Generate and run simulation jobs
-
-1. Initialize an interactive node (with 4 CPU cores)
+First, one needs to initialize an interactive node (with 4 CPU cores)
 
 ```
     srun -q debug -N 1 -n 4 --mem=16G -t 24:0:0 --pty bash
 ```
 
+# Run simulations with native setup
+
+1. Download and compile code package
+
+First, you can download the code package by `git clone https://github.com/chunshen1987/iEBE-MUSIC`. Please use `codes/get_code_packages.sh` to download the individual code packages and `codes/compile_code_packages.sh` to compile all the packages before event-by-event simulations.
+
+```
+    git clone https://github.com/chunshen1987/iEBE-MUSIC
+    cd iEBE-MUSIC/codes
+    ./get_code_packages.sh
+    ./compile_code_packages.sh
+```
+
 2. Generate work directory
 
 ```
+    cd ..
+    cp config/parameters_dict_user_IPGlasma.py .
     ./generate_jobs.py -w folder_name -c wsugrid -n 64 -n_hydro 16 -n_urqmd 4 --n_threads 4 -par parameters_dict_user_IPGlasma.py --nocopy
 ```
 
 3. Submit the simulation jobs to the cluster scheduler
 
 ```
-    ./submit_all_jobs.sh folder_name/ [queueName]
+    ./submit_all_jobs.sh folder_name [queueName]
 ```
 
 The queueName has options: `primary`(default), `secondary`, `requeue`, and `debug`.
+
 
 # Run simulations with the singularity container
 
@@ -40,11 +54,13 @@ On the Wayne State Grid, one can perform simulations with the pre-build singular
     ./get_code_packages_dev.sh
 ```
 
-3. Now you can create the workDirectory from the `iEBE-MUSIC` folder,
+3. Now you can create the working directory from the `iEBE-MUSIC` folder,
 
 ```
-    ./generate_singularity_jobs.py -w workDirectory -c wsugrid -n 10 -n_hydro 4 -n_th 4 -par parameterFile.py -singularity path_to_singularity_image
+    ./generate_singularity_jobs.py -w workDirectory -c wsugrid -n 10 -n_hydro 4 -n_th 4 -par parameterFile.py -singularity [path_to_singularity_image]
 ```
+
+You need to replace the [path_to_singularity_image] with the path to the singularity image file.
 
 The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
