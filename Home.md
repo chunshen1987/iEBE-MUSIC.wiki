@@ -2,10 +2,13 @@ Welcome to the iEBE-MUSIC wiki!
 
 This is a repository is an overarching numerical framework for event-by-event simulations of relativistic heavy-ion collisions.
 
-If you have any questions, please email to the iEBE-MUSIC google groups, iebe-music@googlegroups.com
+If you have any questions, please email the iEBE-MUSIC google groups, iebe-music@googlegroups.com
 
-# Setup & Ingradients:
-All the code packages can be downloaded from online git repositories. Please use `codes/get_code_packages.sh` to download the code packages and `codes/compile_code_packages.sh` to compile all the packages before event-by-event simulations.
+# Setup 
+
+First, you can download the code package by `git clone https://github.com/chunshen1987/iEBE-MUSIC`. All the individual code packages can be downloaded from online git repositories. Please use `codes/get_code_packages.sh` to download the code packages and `codes/compile_code_packages.sh` to compile all the packages before event-by-event simulations.
+
+# Ingradients
 
 Initial conditions:
 
