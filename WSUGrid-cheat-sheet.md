@@ -123,7 +123,7 @@ The path in the [...] needs to be replaced by the actual database file. The opti
 3. Zipping the observable results for data transfer
 
 ```
-    tar -zcf RESULTS.tar.gz observableFolder/[simulationRun]
+    tar -zcf RESULTS.tar.gz ../observableFolder/[simulationRun]
 ```
 
 where [simulationRun] needs to be replaced by the actual simulation folder name.
