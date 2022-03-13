@@ -104,7 +104,7 @@ The iEBE-MUSIC has its official docker image on the DockerHub [iebe-music](https
 
 # Running jobs on the Wayne State Grid system
 
-You can find a useful cheat sheet of commands [here](WSUGrid-cheat-sheet).
+You can find a useful cheat sheet of commands [here](Running-simulations-on-WSUGrid).
 
 # Running jobs on the Open Science Grid
 
