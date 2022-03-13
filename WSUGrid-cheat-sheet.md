@@ -101,14 +101,19 @@ After all the simulation jobs finish, we can do the following steps to collect t
 1. Collect results
 
 ```
-    ./collect_events.sh workDirectory resultFolder
+    mkdir -p resultsFolder
+    ./collect_events.sh [simulationRun] resultFolder
 ```
 
-    If one runs simulations with the singularity container, then please use the following command to collect the results, 
+Here the `[simulationRun]` needs to be replaced by the actual path for your simulation folder.
+
+If one runs simulations with the singularity container, then please use the following command to collect the results, 
 
 ```
-    ./collect_events_singularity.sh workDirectory resultFolder
+    mkdir -p resultsFolder
+    ./collect_events_singularity.sh [simulationRun] resultFolder
 ```
+
 
 2. Analyze the simulation results
 
@@ -123,10 +128,10 @@ The path in the [...] needs to be replaced by the actual database file. The opti
 3. Zipping the observable results for data transfer
 
 ```
-    tar -zcf RESULTS.tar.gz ../observableFolder/[simulationRun]
+    tar -zcf RESULTS.tar.gz observableFolder/[simulationRun]
 ```
 
-where [simulationRun] needs to be replaced by the actual simulation folder name.
+where `[simulationRun]` needs to be replaced by the actual simulation folder name.
 
 4. Transferring the final results to local computers (Warning! Run this command on your local machine)
 
@@ -134,10 +139,11 @@ where [simulationRun] needs to be replaced by the actual simulation folder name.
     scp -pr username@grid.wayne.edu:[path_to_RESULTS.tar.gz] ./
 ```
 
-where the [path_to_RESULTS.tar.gz] needs to be replaced by the absolute path to the RESULTS.tar.gz file.
+where the [path_to_RESULTS.tar.gz] needs to be replaced by the absolute path to the `RESULTS.tar.gz` file.
 
 5. After downloading the results from the Cluster, one can run the following script to generate result files for pT-integrated observables as functions of centrality,
 
 ```
-    ./extract_integrated_observables.sh ResultFolder
+    tar -xf RESULTS.tar.gz
+    ./extract_integrated_observables.sh [simulationRun]
 ```
