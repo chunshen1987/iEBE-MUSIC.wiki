@@ -23,11 +23,11 @@ To generate and run a batch of simulations, you need to start from your home dir
 
 ```
     cd ~
-    mkdir iEBEMUSICTestRun
+    mkdir [iEBEMUSICTestRun]
     cp ../iEBE-MUSIC/config/parameters_dict_user_IPGlasma.py ./
 ```
 
-You can call your run folder any name you think is appropriate. There are a few example parameter files in the `iEBE-MUSIC/config/` folder for different running modes. Then you can generate the job submission scripts using the script `generate_submission_script.py` under the `iEBE-MUSIC/Cluster_supports/OSG` folder,
+You can call your run folder `[iEBEMUSICTestRun]` any name you think is appropriate. There are a few example parameter files in the `iEBE-MUSIC/config/` folder for different running modes. Then you can generate the job submission scripts using the script `generate_submission_script.py` under the `iEBE-MUSIC/Cluster_supports/OSG` folder,
 
 ```
     python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 /public/[UserName]/singularity_repos/iebe-music[_tag].sif parameters_dict_user_IPGlasma.py [JobName]
@@ -62,7 +62,7 @@ After the jobs finish, you can use the following utility scripts to merge indivi
     cd /public/[UserName]
     cp ~/iEBE-MUSIC/Cluster_supports/OSG/collect_results.sh .
     cp ~/iEBE-MUSIC/Cluster_supports/OSG/combine_multiple_hdf5.py .
-    ./collect_results.sh ~/iEBEMUSICTestRun
+    ./collect_results.sh ~/[iEBEMUSICTestRun]
 ```
 
 Here `iEBEMUSICTestRun` represents your job running folder under your home directory. Because you only have 50 GB of disk space under your home directory, you can run the collecting script while the jobs are running. The script will collect the finished events. You can run the same command again later to continue to collect the events together.
@@ -70,7 +70,7 @@ Here `iEBEMUSICTestRun` represents your job running folder under your home direc
 After all the simulation events are finished and merged to a single hdf5 file, you can transfer it from OSG to your local computer for final-stage data analysis. You can execute the following command on your *LOCAL* terminal,
 
 ```
-    scp -pr [UserName]@login04.osgconnect.net:/public/[UserName]/iEBEMUSICTestRun .
+    scp -pr [UserName]@login04.osgconnect.net:/public/[UserName]/[iEBEMUSICTestRun] .
 ```
 
 The instruction for data analysis can be found at [here](https://github.com/chunshen1987/iEBE-MUSIC/wiki/WSUGrid-cheat-sheet#collect-and-analyze-the-simulations-results).
