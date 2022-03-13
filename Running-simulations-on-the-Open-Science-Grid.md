@@ -6,7 +6,7 @@ Once you log on to the OSG, `ssh [UserName]@login04.osgconnect.net` (The login n
 
 - Download the iEBE-MUSIC framework code under your home directory,
 ```
-    git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev`
+    git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev
 ```
 
 - Download Singularity image in your public folder (/public/[UserName]/singularity_repos/),
