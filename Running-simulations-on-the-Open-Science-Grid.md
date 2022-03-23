@@ -27,6 +27,7 @@ To generate and run a batch of simulations, you need to start from your home dir
 ```
     cd ~
     mkdir [iEBEMUSICTestRun]
+    cd [iEBEMUSICTestRun]
     cp ../iEBE-MUSIC/config/parameters_dict_user_IPGlasma.py ./
 ```
 
@@ -59,7 +60,7 @@ While the jobs are running, you can type `condor_q` to check the progress.
 
 # Collecting Results
 
-After the jobs finish, you can use the following utility scripts to merge individual hdf5 files into one. It is recommended to perform this merge under the /public/[UserName] folder,
+After the jobs finish, you can use the following utility scripts to merge individual hdf5 files into one. To collect these hdf5 events, please make sure the `h5py` is available in the system. If not, one can do `module load py-h5py` to load it. It is recommended to perform this merging results under the /public/[UserName] folder as follows,
 
 ```
     cd /public/[UserName]
