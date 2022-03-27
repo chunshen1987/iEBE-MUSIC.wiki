@@ -44,7 +44,7 @@ The syntax of generate_submission_script.py can be printed out on screen by call
 ```
     python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py
 
-    Usage: generate_submission_script.py Njobs Nevents_per_job SingularityImage ParameterFile jobId [bayesFile]
+    Usage: generate_submission_script.py Njobs Nevents_per_job N_threads SingularityImage ParameterFile jobId [bayesFile]
 ```
 
 If you have a parameter file for Bayesian Analysis, you can pass it to the script as the last optional argument.
