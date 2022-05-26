@@ -2,7 +2,10 @@ On the Open Science Grid (OSG), simulations are most efficiently performed throu
 
 # Set up
 
-Once you log on to the OSG, `ssh [UserName]@login04.osgconnect.net` (The login node could be different for different users)
+Log in to the OSG using `ssh [UserName]@login04.osgconnect.net` (The login node could be different for different users). The OSG requires one to specify the project. Once you log in, you can type `connect project` to select your project account. You can add this command in your .bashrc so that it is executed when you log in. 
+
+Once you log in to the OSG, 
+
 
 - Download the iEBE-MUSIC framework code under your home directory,
 ```
