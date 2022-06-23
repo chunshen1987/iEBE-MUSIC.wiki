@@ -16,7 +16,7 @@ Once you log in to the OSG,
 ```
    mkdir -p /public/[UserName]/singularity_repos/
    cd /public/[UserName]/singularity_repos/
-   singularity pull iebe-music_main.sif docker://chunshen1987/iebe-music:main
+   singularity pull docker://chunshen1987/iebe-music:main
 ```
 Here you need to replace [UserName] with your username. It is a good practice to add a tag to the singularity image file so that one can distinguish different versions of the image files over time.
 
