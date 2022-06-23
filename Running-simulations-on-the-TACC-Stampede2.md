@@ -1,6 +1,6 @@
 This page explains the set up on the Stampede2 Cluster at Taxes Advanced Computing Center (TACC).
 
-# First time Set up
+# First time set up
 
 Log in to the Stampede2 using `ssh [UserName]@stampede2.tacc.utexas.edu` (The login node could be different for different users).
 
