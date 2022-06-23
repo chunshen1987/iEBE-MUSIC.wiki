@@ -9,16 +9,16 @@ Once you log in to the OSG,
 
 - Download the iEBE-MUSIC framework code under your home directory,
 ```
-    git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev
+    git clone https://github.com/chunshen1987/iEBE-MUSIC
 ```
 
 - Download Singularity image in your public folder (/public/[UserName]/singularity_repos/),
 ```
    mkdir -p /public/[UserName]/singularity_repos/
    cd /public/[UserName]/singularity_repos/
-   singularity pull iebe-music[_tag].sif docker://chunshen1987/iebe-music:dev
+   singularity pull iebe-music_main.sif docker://chunshen1987/iebe-music:main
 ```
-Here you need to replace [UserName] with your username. It is a good practice to add a [_tag] to the singularity image file so that one can distinguish different versions of the image files over time.
+Here you need to replace [UserName] with your username. It is a good practice to add a tag to the singularity image file so that one can distinguish different versions of the image files over time.
 
 Note: Please make sure you have a folder `log` under your home directory (`mkdir -p ~/log`) to store the job output and error log files. Without this folder set properly, all the jobs on OSG will *FAIL*.
 
