@@ -37,10 +37,10 @@ To generate and run a batch of simulations, you need to start from your home dir
 You can call your run folder `[iEBEMUSICTestRun]` any name you think is appropriate. There are a few example parameter files in the `iEBE-MUSIC/config/` folder for different running modes. Then you can generate the job submission scripts using the script `generate_submission_script.py` under the `iEBE-MUSIC/Cluster_supports/OSG` folder,
 
 ```
-    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 /public/[UserName]/singularity_repos/iebe-music[_tag].sif parameters_dict_user_IPGlasma.py [JobName]
+    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 /public/[UserName]/singularity_repos/iebe-music_main.sif parameters_dict_user_IPGlasma.py [JobName]
 
 ```
-Here you need to replace [UserName] with your username, add [_tag] if there is any, and give a [JobName]. 
+Here you need to replace [UserName] with your username, and give a [JobName]. 
 
 The syntax of generate_submission_script.py can be printed out on screen by calling this script without any additional argument,
 
