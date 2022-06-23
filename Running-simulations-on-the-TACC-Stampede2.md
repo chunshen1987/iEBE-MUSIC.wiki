@@ -18,7 +18,7 @@ module load tacc-singularity
 ```
 mkdir -p $WORK/singularity_repos/
 cd $WORK/singularity_repos/
-singularity pull docker://chunshen1987:iebe-music:main
+singularity pull docker://chunshen1987/iebe-music:JETSCAPE
 ```
 
 - Download the iEBE-MUSIC framework code under your work directory,
