@@ -109,3 +109,8 @@ You can find a useful cheat sheet of commands [here](Running-simulations-on-WSUG
 # Running jobs on the Open Science Grid
 
 You can find detailed instructions [here](Running-simulations-on-the-Open-Science-Grid).
+
+# Running jobs on the TACC Stampede2
+
+You can find detailed instructions [here](Running-simulations-on-the-TACC-Stampede2).
+
