@@ -24,7 +24,7 @@ singularity pull docker://chunshen1987:iebe-music:main
 - Download the iEBE-MUSIC framework code under your work directory,
 ```
 cd $WORK
-git clone https://github.com/chunshen1987/iEBE-MUSIC -b main
+git clone https://github.com/chunshen1987/iEBE-MUSIC -b JETSCAPE
 ```
 
 # Running Simulations
