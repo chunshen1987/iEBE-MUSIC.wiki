@@ -38,9 +38,9 @@ Here `[runDirectory]` needs to be replaced with the information collision system
 
 The option `--node_type` has the available options, `SKX`, `KNL`, and `ICX` on Stampede2. When using `KNL` nodes, we recommend to set the number of openMP threads `-n_th 8`. For `SKX` and `ICX` nodes, `-n_th 4`.
 
-You can further specify bayesian parameters using the `-b` option with an additional bayesian file in the form of python dictionary.
+One can further specify bayesian parameters using the `-b` option with an additional bayesian file in the form of python dictionary.
 
-If you set the singularity image with a different name, you need to replace the `iebe-music_main.sif` with the your customized name.
+If one sets the singularity image with a different name, you need to replace the `iebe-music_main.sif` with the your customized name.
 
 The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
