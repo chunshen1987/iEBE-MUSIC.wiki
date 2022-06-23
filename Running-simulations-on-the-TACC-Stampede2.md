@@ -45,7 +45,9 @@ If one sets the singularity image with a different name, you need to replace the
 The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
 ```
-Usage: generate_singularity_jobs.py [-h] [-w] [-c] [-n] [-n_hydro] [-n_th] [-par] [-singularity] [-exe] [-b] [-seed]
+usage: generate_singularity_jobs.py [-h] [-w] [-c] [--node_type] [-n]
+                                    [-n_hydro] [-n_th] [-par] [-singularity]
+                                    [-exe] [-b] [-seed]
 
 ⚛ Welcome to iEBE-MUSIC package
 
