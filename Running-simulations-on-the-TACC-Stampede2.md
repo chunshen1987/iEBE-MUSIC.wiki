@@ -38,7 +38,7 @@ Here `[runDirectory]` needs to be replaced with the information collision system
 
 The option `-n` specifies the number of jobs to run. On Stampede2, we recommend to set the number of hydro events to simulation per job `-n_hydro` to 1 so that we can set the shortest walltime for each batch of jobs. With `-n_hydro 1`, the option `-n` effectively sets the number of total events one wants to simulate in the batch.
 
-On Stampede2, the option `--node_type` has the available options, `SKX`, `KNL`, and `ICX` on Stampede2. When using `KNL` nodes, we recommend to set the number of openMP threads `-n_th 8`. For `SKX` and `ICX` nodes, `-n_th 4`.
+On Stampede2, the option `--node_type` has the available options, `SKX`, `KNL`, and `ICX` on Stampede2. When using `KNL` nodes, we recommend to set the number of openMP threads `-n_th 16`. For `SKX` and `ICX` nodes, `-n_th 4`.
 
 If one sets the singularity image with a different name, you need to replace the `iebe-music_JETSCAPE.sif` with the your customized name.
 
