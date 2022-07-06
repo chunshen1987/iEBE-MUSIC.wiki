@@ -18,13 +18,13 @@ module load tacc-singularity
 ```
 mkdir -p $WORK/singularity_repos/
 cd $WORK/singularity_repos/
-singularity pull docker://chunshen1987/iebe-music:JETSCAPE
+singularity pull docker://chunshen1987/iebe-music:dev
 ```
 
 - Download the iEBE-MUSIC framework code under your work directory,
 ```
 cd $WORK
-git clone https://github.com/chunshen1987/iEBE-MUSIC -b JETSCAPE
+git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev
 ```
 
 # Running Simulations
