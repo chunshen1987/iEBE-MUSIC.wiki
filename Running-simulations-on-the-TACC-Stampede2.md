@@ -40,7 +40,7 @@ The option `-n` specifies the number of jobs to run. On Stampede2, we recommend 
 
 On Stampede2, the option `--node_type` has the available options, `SKX`, `KNL`, and `ICX` on Stampede2. When using `KNL` nodes, we recommend to set the number of openMP threads `-n_th 16`. For `SKX` and `ICX` nodes, `-n_th 4`.
 
-If one sets the singularity image with a different name, you need to replace the `iebe-music_dev.sif` with the your customized name.
+If you set the singularity image with a different name, you need to replace the `iebe-music_dev.sif` with the your customized name.
 
 The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
