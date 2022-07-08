@@ -27,6 +27,8 @@ cd $WORK
 git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev
 ```
 
+After you finish these steps, you can exit the computing node by typing `exit` and return to the login node for the job submissions described below.
+
 # Running Simulations
 
 To generate and run a batch of simulations, you need to start from your work directory,
