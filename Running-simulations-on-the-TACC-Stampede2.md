@@ -1,6 +1,6 @@
-This page explains the set up on the Stampede2 Cluster at Taxes Advanced Computing Center (TACC).
+This page explains the setup of the Stampede2 Cluster at the Taxes Advanced Computing Center (TACC).
 
-# First time set up
+# First time set up (only need to do once)
 
 Log in to the Stampede2 using `ssh [UserName]@stampede2.tacc.utexas.edu` (The login node could be different for different users).
 
@@ -77,6 +77,7 @@ After running this script, the working directory `$SCRATCH/[runDirectory]` will 
 cd $SCRATCH/[runDirectory]
 sbatch submit_MPI_jobs.script
 ```
+Make sure you are on the login node to submit jobs. If you are on a computing node (such as running `idev`), you will get an error message from the system when you try to submit a computing job. In this case, you would need to exit the computing node and go back to the login node and submit the job from there.
 
 While the jobs are running, you can type `squeue -u $USER` to check the progress.
 
