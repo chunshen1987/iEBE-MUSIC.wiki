@@ -1,6 +1,6 @@
 This page explains the setup of the code package on the Anvil Cluster at Purdue University.
 
-The Anvil Cluster provides a $PROJECT folder for our research group. The first-time setup process can be done once for all users. So we will not list details here for practical users.
+The Anvil Cluster provides a $PROJECT folder for our research group. The first-time setup process can be done once for all users by the administrator. Therefore, we will not list details here for practical users.
 
 # Running Simulations
 
