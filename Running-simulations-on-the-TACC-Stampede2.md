@@ -36,13 +36,13 @@ To generate and run a batch of simulations, you need to start from your work dir
 cd $WORK/iEBE-MUSIC/
 ./generate_singularity_jobs.py -w $SCRATCH/[runDirectory] -c stampede2 --node_type SKX -n 24 -n_hydro 1 -n_th 4 -par [parameterFile.py] -singularity $WORK/singularity_repos/iebe-music_dev.sif -b [bayesParamFile]
 ```
-Here `[runDirectory]` needs to be replaced with the information collision system. The file `[parameterFile.py]` need to be replaced by the actual parameter file. You can find example parameter files in the `config/` folder. All the model parameters are listed in the `config/parameters_dict_master.py` file. The training parameters for Bayesian emulator can be specified using the `-b` option with a parameter file [bayesParamFile].
+Here `[runDirectory]` needs to be replaced with the information collision system. The file `[parameterFile.py]` needs to be replaced by the actual parameter file. You can find example parameter files in the `config/` folder. All the model parameters are listed in the `config/parameters_dict_master.py` file. The training parameters for the Bayesian emulator can be specified using the `-b` option with a parameter file [bayesParamFile].
 
-The option `-n` specifies the number of jobs to run. On Stampede2, we recommend to set the number of hydro events to simulation per job `-n_hydro` to 1 so that we can set the shortest walltime for each batch of jobs. With `-n_hydro 1`, the option `-n` effectively sets the number of total events one wants to simulate in the batch.
+The option `-n` specifies the number of jobs to run. On Stampede2, we recommend setting the number of hydro events to simulation per job `-n_hydro` to 1 so that we can set the shortest walltime for each batch of jobs. With `-n_hydro 1`, the option `-n` effectively sets the number of total events one wants to simulate in the batch.
 
-On Stampede2, the option `--node_type` has the available options, `SKX`, `KNL`, and `ICX` on Stampede2. When using `KNL` nodes, we recommend to set the number of openMP threads `-n_th 16`. For `SKX` and `ICX` nodes, `-n_th 4`.
+On Stampede2, the option `--node_type` has the available options, `SKX`, `KNL`, and `ICX` on Stampede2. When using `KNL` nodes, we recommend setting the number of openMP threads `-n_th 16`. For `SKX` and `ICX` nodes, `-n_th 4`.
 
-If you set the singularity image with a different name, you need to replace the `iebe-music_dev.sif` with the your customized name.
+If you set the singularity image with a different name, you need to replace the `iebe-music_dev.sif` with your customized name.
 
 The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
