@@ -114,3 +114,7 @@ You can find detailed instructions [here](Running-simulations-on-the-Open-Scienc
 
 You can find detailed instructions [here](Running-simulations-on-the-TACC-Stampede2).
 
+# Running jobs on the Purdue Anvil
+
+You can find detailed instructions [here](Running-simulations-on-the-Purdue-Anvil)
+
