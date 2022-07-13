@@ -13,7 +13,7 @@ Here `[runDirectory]` needs to be replaced with the information collision system
 
 The option `-n` specifies the number of jobs to run. On Anvil, we recommend setting the number of hydro events to simulation per job `-n_hydro` to 1 so that we can set the shortest walltime for each batch of jobs. With `-n_hydro 1`, the option `-n` effectively sets the number of total events one wants to simulate in the batch.
 
-On Anvil, the option `--node_type` has the available options, `wholenode`, `wide`, and `shared`. All nodes contain 128 AMD CPUs. We recommend setting the number of openMP threads `-n_th 4`.
+On Anvil, the option `--node_type` has the available options, `wholenode`, `wide`, and `shared`. All nodes contain 128 AMD CPUs. We recommend using `wholenode` with setting the number of openMP threads `-n_th 4`.
 
 The full help message can be viewed by `./generate_singularity_jobs.py -h`,
 
