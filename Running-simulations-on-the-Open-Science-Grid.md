@@ -80,4 +80,20 @@ After all the simulation events are finished and merged to a single hdf5 file, y
     scp -pr [UserName]@login04.osgconnect.net:/public/[UserName]/[iEBEMUSICTestRun] .
 ```
 
-The instruction for data analysis can be found at [here](Running-simulations-on-WSUGrid#collect-and-analyze-the-simulations-results).
+# Analyzing simulation data locally
+After merging the .hdf5 files into one and transferring it to your PC, the merged h5 file needs to be analyzed.
+On the OSGConnect terminal, copy average_event_spvn_h5_minimumbias.py to /public to transfer it to your PC.
+```
+    cd /public/$USER
+    cp /home/$USER/iEBE-MUSIC/codes/hadronic_afterburner_toolkit_code/ebe_scripts/average_event_spvn_h5_minimumbias.py .
+```
+Use your local terminal to transfer the [simulationRun] folder and the average_event_spvn_h5_minimumbias.py file to your PC.
+```
+    scp -pr $USER@login04.osgconnect.net:/public/$USER/average_event_spvn_h5_minimumbias.py .
+    scp -pr $USER@login04.osgconnect.net:/public/$USER/[iEBEMUSICTestRun] .
+```
+Create a folder locally for the data from the observables collected and run the analysis.
+```
+    mkdir -p observableFolder
+    ./average_event_spvn_h5_minimumbias.py [simulationRun/simulationRun.h5] observableFolder > log 2>&1 &
+```
