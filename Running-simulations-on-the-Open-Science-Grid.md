@@ -2,10 +2,9 @@ On the Open Science Grid (OSG), simulations are most efficiently performed throu
 
 # Set up
 
-Log in to the OSG using `ssh [UserName]@ap20.uc.osg-htc.org` (The login node could differ for different users). The OSG requires one to specify the project. Once you log in, you can type `connect project` to select your project account. You can add this command in your .bashrc so that it is executed when you log in. 
+Log in to the OSG using `ssh [UserName]@ap20.uc.osg-htc.org` (The login node could differ for different users). The OSG requires one to specify the project.
 
 Once you log in to the OSG, 
-
 
 - Download the iEBE-MUSIC framework code under your home directory,
 ```bash
@@ -35,7 +34,7 @@ Note: Please make sure you have a folder `log` under your $HOME directory (`mkdi
 
 To generate and run a batch of simulations, you need to start from your home directory,
 
-```
+```bash
     cd ~
     mkdir [iEBEMUSICTestRun]
     cd [iEBEMUSICTestRun]
@@ -71,7 +70,11 @@ While the jobs are running, you can type `condor_q` to check the progress.
 
 # Collecting Results
 
-After the jobs finish, you can use the following utility scripts to merge individual hdf5 files into one. To collect these hdf5 events, please make sure the `h5py` is available in the system. If not, one can do `module load py-h5py` to load it. It is recommended to perform this merging results under the /public/[UserName] folder as follows,
+After the jobs finish, you can use the following utility scripts to merge individual hdf5 files into one. To collect these hdf5 events, please make sure the `h5py` is available in the system. One needs to load the Python virtual environment by
+```bash
+    source $HOME/venv/bin/activate
+```
+It is recommended to perform this merging results under the `$DATA` folder as follows,
 
 ```bash
     cd $DATA
