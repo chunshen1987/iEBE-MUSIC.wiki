@@ -3,7 +3,7 @@ This page has instructions for running iEBE-MUSIC simulations on the Wayne State
 First, one needs to initialize an interactive node (with 4 CPU cores)
 
 ```
-srun -q debug -N 1 -n 4 --mem=16G -t 24:0:0 --pty bash
+srun -q primary -N 1 -n 4 --mem=16G -t 24:0:0 --pty bash
 ```
 
 # Run simulations with native setup
