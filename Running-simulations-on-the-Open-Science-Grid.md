@@ -8,7 +8,7 @@ Once you log in to the OSG,
 
 - Download the iEBE-MUSIC framework code under your home directory,
 ```bash
-    git clone https://github.com/chunshen1987/iEBE-MUSIC
+    git clone https://github.com/chunshen1987/iEBE-MUSIC -b dev
 ```
 
 Set up the virtual environment for Python
@@ -23,7 +23,7 @@ If the virtual environment is correctly set up, you will see a folder `venv` cre
     cd $DATA
     mkdir -p singularity_repos/
     cd singularity_repos/
-    singularity pull docker://chunshen1987/iebe-music:main
+    singularity pull docker://chunshen1987/iebe-music:dev
 ```
 It is a good practice to add a tag to the singularity image file to distinguish different versions of the image files over time.
 
@@ -44,7 +44,7 @@ To generate and run a batch of simulations, you need to start from your home dir
 You can call your run folder `[iEBEMUSICTestRun]` any name you think is appropriate. There are a few example parameter files in the `iEBE-MUSIC/config/` folder for different running modes. Then you can generate the job submission scripts using the script `generate_submission_script.py` under the `iEBE-MUSIC/Cluster_supports/OSG` folder,
 
 ```
-    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 $DATA/singularity_repos/iebe-music_main.sif parameters_dict_user_IPGlasma.py [JobName]
+    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 $DATA/singularity_repos/iebe-music_dev.sif parameters_dict_user_IPGlasma.py [JobName]
 
 ```
 Here you need to give a [JobName] to the job. 
