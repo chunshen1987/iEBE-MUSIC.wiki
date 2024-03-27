@@ -49,7 +49,7 @@ You can call your run folder `[iEBEMUSICTestRun]` any name you think is appropri
 ```
 Here you need to give a [JobName] to the job. 
 
-The syntax of generate_submission_script.py can be printed out on screen by calling this script without any additional argument,
+The syntax of `generate_submission_script.py` can be printed out on screen by calling this script without any additional argument,
 
 ```
     python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py
@@ -66,7 +66,7 @@ After running this script, two files will be generated under your job folder, `r
     condor_submit singularity.submit
 ```
 
-While the jobs are running, you can type `condor_q` to check the progress.
+While the jobs are running, you can type `condor_q` to check their progress. If some jobs are held, you can use `condor_release -all` to return them to the queue.
 
 # Collecting Results
 
@@ -83,7 +83,7 @@ It is recommended to perform this merging results under the `$DATA` folder as fo
     ./collect_results.sh ~/[iEBEMUSICTestRun]
 ```
 
-Here `iEBEMUSICTestRun` represents your job running folder under your home directory. Because you only have 50 GB of disk space under your home directory, you can run the collecting script while the jobs run. The script will collect the finished events. You can rerun the same command later to continue to collect the events together.
+Here, `[iEBEMUSICTestRun]` represents your job-running folder under your home directory. Because you only have 50 GB of disk space under your home directory, you can run the collecting script while the jobs run. The script will collect the finished events. You can rerun the same command later to continue collecting the events together.
 
 After all the simulation events are finished and merged into a single hdf5 file, you can transfer it from OSG to your local computer for final-stage data analysis. You can execute the following command on your *LOCAL* terminal,
 
@@ -93,18 +93,19 @@ After all the simulation events are finished and merged into a single hdf5 file,
 
 # Analyzing simulation data locally
 After merging the .hdf5 files into one and transferring it to your PC, the merged h5 file needs to be analyzed.
-On the OSGConnect terminal, copy average_event_spvn_h5_minimumbias.py to /public to transfer it to your PC.
+On the OSGConnect terminal, copy average_event_spvn_h5_minimumbias.py to `$DATA` to transfer it to your PC.
 ```bash
     cd $DATA
-    cp $HOME/iEBE-MUSIC/codes/hadronic_afterburner_toolkit_code/ebe_scripts/average_event_spvn_h5_minimumbias.py .
+    cp -r $HOME/iEBE-MUSIC/analysisKit .
 ```
 Use your local terminal to transfer the [simulationRun] folder and the average_event_spvn_h5_minimumbias.py file to your PC.
 ```bash
-    scp -pr $USER@ap20.uc.osg-htc.org:$DATA/average_event_spvn_h5_minimumbias.py .
+    scp -pr $USER@ap20.uc.osg-htc.org:$DATA/analysisKit .
     scp -pr $USER@ap20.uc.osg-htc.org:$DATA/[iEBEMUSICTestRun] .
 ```
-Create a folder locally for the data from the observables collected and run the analysis.
-```bash
-    mkdir -p observableFolder
-    ./average_event_spvn_h5_minimumbias.py [simulationRun/simulationRun.h5] observableFolder > log 2>&1 &
-```
+
+Once you finish downloading the simulation data, you can run `fetch_Qnch_from_hdf5_LHC.py` under `analysisKit` folder to fetch charged hadrons Qn vectors from the hdf5 database. This script will produce a more compact Python pickle file, which stores event-by-event Qn vectors for more efficient data analysis later. You can specify the kinematic cuts in `fetch_Qnch_from_hdf5_LHC.py`.
+
+After you generate the Python pickle file, you can use other analysis scripts for flow analysis.
+
+Alternatively, you can write your own analysis script for the observables you are interested in. You can also submit your analysis script to me to enhance the capability of this `analysisKit`.
