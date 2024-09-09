@@ -38,13 +38,13 @@ To generate and run a batch of simulations, you need to start from your home dir
     cd ~
     mkdir [iEBEMUSICTestRun]
     cd [iEBEMUSICTestRun]
-    cp ../iEBE-MUSIC/config/parameters_dict_user_IPGlasma.py ./  # or copy your own parameter file
+    cp ../iEBE-MUSIC/config/arXiv_2005.14682/parameters_dict_user_IPGlasma_gamut.py ./  # or copy your own parameter file
 ```
 
 You can call your run folder `[iEBEMUSICTestRun]` any name you think is appropriate. There are a few example parameter files in the `iEBE-MUSIC/config/` folder for different running modes. Then you can generate the job submission scripts using the script `generate_submission_script.py` under the `iEBE-MUSIC/Cluster_supports/OSG` folder,
 
 ```
-    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 $DATA/singularity_repos/iebe-music_dev.sif parameters_dict_user_IPGlasma.py [JobName]
+    python3 ../iEBE-MUSIC/Cluster_supports/OSG/generate_submission_script.py 10 1 1 $DATA/singularity_repos/iebe-music_dev.sif parameters_dict_user_IPGlasma_gamut.py [JobName]
 
 ```
 Here you need to give a [JobName] to the job. 
