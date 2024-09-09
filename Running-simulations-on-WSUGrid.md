@@ -23,8 +23,8 @@ cd iEBE-MUSIC/codes
 
 ```bash
 cd ..
-cp config/parameters_dict_user_IPGlasma.py .
-./generate_jobs.py -w [runFolder] -c wsugrid -n 64 -n_hydro 16 -n_urqmd 4 --n_threads 4 -par parameters_dict_user_IPGlasma.py --nocopy
+cp config/arXiv_2005.14682/parameters_dict_user_IPGlasma_gamut.py .
+./generate_jobs.py -w [runFolder] -c wsugrid -n 4 -n_hydro 2 -n_urqmd 2 --n_threads 2 -par parameters_dict_user_IPGlasma.py --nocopy
 ```
 You need to pick a name for your `[runFolder]`, where simulations will be performed.
 
