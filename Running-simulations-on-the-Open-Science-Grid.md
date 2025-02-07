@@ -23,7 +23,7 @@ If the virtual environment is correctly set up, you will see a folder `venv` cre
     cd $DATA
     mkdir -p singularity_repos/
     cd singularity_repos/
-    apptainer pull docker://chunshen1987/iebe-music:dev
+    apptainer pull iebe-music_dev_[date].sif docker://chunshen1987/iebe-music:dev
 ```
 It is a good practice to add a tag to the singularity image file to distinguish different versions of the image files over time.
 
