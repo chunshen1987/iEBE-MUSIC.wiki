@@ -52,7 +52,7 @@ singularity pull [imageName.sif] docker://chunshen1987/iebe-music:dev
 ```bash
 git clone -b dev https://github.com/chunshen1987/iEBE-MUSIC
 cd iEBE-MUSIC/codes
-./get_code_packages_dev.sh
+./get_code_packages.sh
 ```
 
 3. Now you can create the working directory from the `iEBE-MUSIC` folder,
